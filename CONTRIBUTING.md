@@ -53,6 +53,7 @@ Some skills also serve as the setup guide that the Carbon+Alt+Delete MCP server 
 | --- | --- |
 | `organizational_units` | `org-structure` |
 | `tags` | `custom-fields` |
+| `measurements` | `inventory-upload` |
 
 When you change one of these skills:
 

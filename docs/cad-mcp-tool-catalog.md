@@ -68,6 +68,24 @@ This catalog describes the reviewed CAD MCP contracts, including the simulation 
 | ---------------------- | -------------------------------------------------------------------------------------- |
 | `list_inventory_lines` | Lists measured inventory lines for a company, reporting period, and activity category. |
 
+## Prototype inventory tools (test proxy)
+
+These tools are a prototype for plan FEA-0002 and are **not** on the CAD MCP server. A private test proxy, outside this repository, serves them and answers them through the CAD dev REST API. The same overrides hide the federated OCAI tools from the subject. The `inventory-upload` skill uses them.
+
+| Tool                           | Purpose                                                                                                                                         |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `describe_inventory_schema`    | Read-only. Periods, org units, categories, formulas and row fields; per category its keywords; per keyword its details and units.               |
+| `plan_inventory_import`        | Read-only. Checks rows against CAD (fit, unknown values, units, repeats, dates) and recommends `ai_import`, `bulk_matching` or `reshape_first`. |
+| `create_inventory_lines`       | Creates DRAFT lines from rows in the line fields through the CAD JSON import. Dry run by default; skips rows already in CAD.                    |
+| `start_bulk_matching`          | Starts CAD bulk matching for rows, CSV text or a local file; returns the matching request id.                                                   |
+| `get_bulk_matching`            | Read-only. Progress, then results per row with confidence, keyword, detail, unit, factor and indicative emissions.                              |
+| `update_bulk_matching_results` | Corrects, drops or restores bulk matching results before import; checks the factor's dataset version.                                           |
+| `import_matched_lines`         | Creates DRAFT lines that keep each row's factor, from a bulk matching request or Open Climate results. Dry run by default.                      |
+| `list_inventory_lines`         | Read-only. Replaces the live tool: lists lines with drafts, totals per category, unit and status, and marks derived lines.                      |
+| `set_inventory_line_status`    | Approves draft lines (ACTIVE) or deletes lines (DELETED) by id, only on the user's go.                                                          |
+
+All of them take `company_id`; the write tools also take `reporting_period_id`. Every tool accepts at most 500 rows or ids per call. Lines are always created as DRAFT and approved only through `set_inventory_line_status`.
+
 ## Emission factors
 
 | Tool                      | Purpose                                                                          |
