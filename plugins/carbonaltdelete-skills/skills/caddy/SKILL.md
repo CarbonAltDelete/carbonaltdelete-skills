@@ -42,6 +42,7 @@ Never fabricate measurements, emission factors, company structure, reporting ass
 - Simulation list/read must be pure reads of existing active records; read honors the exact company-scoped ID. Initialize only with explicit `create_simulation` and company WRITE access, even on repeats. Reuse the active ID and preserve archived history. The concurrency guarantee covers cooperating MCP creates only, not legacy HTTP/template writers or database-wide uniqueness. Verify matching implementation release parity before relying on this lifecycle.
 - CAD factor search sends search text for external OpenAI embedding computation before querying the access-scoped CAD catalog. OCAI procurement mapping is a separate live integration; discover its current tools rather than inferring partner behavior from CAD search.
 - Use the `custom-fields` skill for Boundaries custom-field work, including its company confirmation, name cleaning, deduplication, and ordering requirements.
+- Use the `org-structure` skill for Boundaries organizational-unit work: public-source research, operational control, the 4-level limit, a go before creating units that cannot be deleted, and a verified report.
 
 ## Use the support fallback
 

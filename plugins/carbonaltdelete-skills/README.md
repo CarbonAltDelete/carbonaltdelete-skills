@@ -21,6 +21,7 @@ You need a Carbon+Alt+Delete account. The assistant acts as you and sees only th
 | Carbon+Alt+Delete connector | Remote MCP server at `https://app.carbonaltdelete.eu/mcp`. Its tools read and update companies, organizational units, reporting periods, activity categories, emission factors, simulations, benchmarks, and custom fields, read inventory lines and GHG Protocol reporting context, and map procurement data to emission factors. |
 | CADdy | A consultant companion that runs a footprint project with you: it confirms the company and boundaries, breaks work into steps, explains changes before it makes them, and tracks what is open. |
 | Project diarist | Keeps `project-diary.md` in your project folder with the actions taken, key decisions, and assumptions. |
+| Org structure | Researches a company's entities and sites in public sources and proposes its organizational units within the Carbon+Alt+Delete limits; creates them after your go. |
 | Custom fields | Creates and tidies custom fields and their dropdown options for a company, without duplicates. |
 | Support | Looks up the official [Carbon+Alt+Delete Support](https://support.carbonaltdelete.eu) articles instead of guessing. |
 
@@ -70,7 +71,7 @@ If your organization manages which plugins or MCP servers you can use, an admini
 
 The connector uses OAuth. Your client opens a browser window where you sign in with your Carbon+Alt+Delete account; you don't need an API key. The plugin stores no credentials, and your client keeps the access token.
 
-Every tool call runs with your Carbon+Alt+Delete permissions. Tools can create and update records, but no tool deletes data. CADdy and the custom-fields skill ask you to confirm the company before they change anything, and they explain the effect of larger changes first.
+Every tool call runs with your Carbon+Alt+Delete permissions. Tools can create and update records, but no tool deletes data. CADdy and the custom-fields and org-structure skills ask you to confirm the company before they change anything, and they explain the effect of larger changes first.
 
 ## Data and network access
 
@@ -81,6 +82,7 @@ The plugin is made of Markdown skills, two subagents, and one remote MCP server 
 | OAuth sign-in. Your client keeps the access token; the plugin never reads it. | Carbon+Alt+Delete sign-in at `app.carbonaltdelete.eu` | When you connect the MCP server |
 | Tool calls and their arguments: company, boundary, inventory, emission-factor, simulation, benchmark, and custom-field data, and procurement or spend files you upload | Carbon+Alt+Delete MCP server at `https://app.carbonaltdelete.eu/mcp`, operated by Carbon+Alt+Delete BV | Each time the agent calls a Carbon+Alt+Delete tool |
 | Search terms: product area, feature, action, and non-sensitive error wording | [Carbon+Alt+Delete Support](https://support.carbonaltdelete.eu), through your client's own web search or browsing tool | Only when the `carbonaltdelete-support` skill falls back to the support site |
+| The company name and the names of its sites and entities | Public web sources, such as the company's website, annual reports and business registers, through your client's own web search or browsing tool | Only when the `org-structure` skill researches a company's structure |
 | The project diary | `project-diary.md` in your project workspace; the plugin sends it nowhere | When CADdy or the `project-diarist` skill records an action, decision, or assumption |
 
 Tool results return to your AI client and become part of the conversation with its model provider, as with any connector. The skills tell the agent not to put credentials, personal data, or customer data into support searches or the project diary.
