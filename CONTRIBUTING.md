@@ -15,7 +15,6 @@ Paths in the plugin folder, `plugins/carbonaltdelete-skills/`:
 | `plugin.json` and `mcp.json` | Portable [Agent Plugins](https://agent-plugins.org) manifest and MCP server, `streamable-http` transport. The OpenAI listing fields sit under `extensions.com.openai` | Codex and other Agent Plugin clients |
 | `skills/<name>/SKILL.md` | Portable skills | All clients |
 | `agents/<name>.md` | Subagents | Clients that support plugin subagents, such as Cowork and Claude Code |
-| `.claude-plugin/icon.png` | Plugin icon for the Claude plugin directory, Codex, and ChatGPT | All clients |
 | `README.md` | User documentation and the Claude plugin directory listing | Users and the Claude plugin directory |
 | `LICENSE` | License that ships with the plugin; keep it identical to the root `LICENSE` | Users and the Claude plugin directory |
 
@@ -29,7 +28,7 @@ Paths at the repository root:
 | `mise.toml`, `lefthook.yml`, `biome.json`, `.taplo.toml`, `.markdownlint-cli2.yaml` | Development tooling and linters | Maintainers |
 | `docs/` | Maintainer references: MCP tool catalog, response guidelines, commit guidelines | Maintainers |
 
-Every file in the plugin folder ships with the plugin, so keep internal notes, credentials, and large files out of it. The Claude plugin directory reads and scans only that folder, and from organizations that aren't Verified it accepts only Markdown, plain text, JSON, YAML, and PNG, JPEG, GIF, WebP, or ICO images there. Keep TOML, scripts, package manager configuration, and other development files at the repository root.
+Every file in the plugin folder ships with the plugin, so keep internal notes, credentials, and large files out of it. The Claude plugin directory reads and scans only that folder, and from organizations that aren't Verified it accepts only Markdown, plain text, JSON, and YAML there. Keep images and fonts out as well, the plugin icon included: the directory's policy check refused version 0.2.1 with "Images or fonts that can't be checked" for its only image, the icon at `.claude-plugin/icon.png`, so the plugin ships without one. Keep TOML, scripts, package manager configuration, and other development files at the repository root.
 
 The plugin README is also the Claude plugin directory listing: keep it written for users and keep its [data and network access](plugins/carbonaltdelete-skills/README.md#data-and-network-access) section accurate whenever a skill, agent, or server changes what is sent where. Link from it to files outside the plugin folder with absolute GitHub URLs, because the listing shows only the plugin folder.
 
@@ -57,11 +56,10 @@ All bundled skills and subagents give a concise, user-visible log after a materi
 
 When the plugin's name, description, version, or links change, update both `plugin.json` and `.claude-plugin/plugin.json` in the plugin folder. Each client's listing fields live in its own place:
 
-- **Claude:** `displayName`, `icon`, and the documentation, support, privacy, and terms URLs in `.claude-plugin/plugin.json`.
-  The Claude plugin directory accepts the icon only at `.claude-plugin/icon.png` (or `.claude-plugin/icon.jpg`); other images in the plugin folder fail its directory policy check. The OpenAI `composerIcon` and `logo` point at the same file.
+- **Claude:** `displayName` and the documentation, support, privacy, and terms URLs in `.claude-plugin/plugin.json`.
 - **OpenAI (Codex and ChatGPT):** `extensions.com.openai.interface` in the plugin folder's `plugin.json`, which accepts only the Agent Plugins fields at its top level. Don't add a `.codex-plugin/plugin.json`; Codex ignores it while `extensions.com.openai` is set.
 
-Keep the shared facts the same in both: display name, icon, URLs, and the description of what the plugin does. The marketplace files don't set a version; clients read it from the plugin manifests.
+Keep the shared facts the same in both: display name, URLs, and the description of what the plugin does. The marketplace files don't set a version; clients read it from the plugin manifests.
 
 ## Test locally
 
