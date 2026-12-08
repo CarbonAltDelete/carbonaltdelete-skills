@@ -1,7 +1,7 @@
 {
   "name": "carbonaltdelete-skills",
   "displayName": "Carbon+Alt+Delete",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Carbon+Alt+Delete MCP connector with skills for sustainability consultants: the CADdy companion, project diarist, support and custom-field workflows.",
   "author": {
     "name": "Carbon+Alt+Delete",
@@ -11,7 +11,7 @@
   "repository": "https://github.com/CarbonAltDelete/carbonaltdelete-skills",
   "license": "MIT",
   "keywords": ["carbon accounting", "ghg protocol", "emission factors", "csrd"],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://support.carbonaltdelete.eu/article/204-connecting-to-the-carbon-alt-delete-mcp",
   "supportUrl": "https://support.carbonaltdelete.eu",
   "privacyPolicyUrl": "https://www.carbonaltdelete.eu/en/p/privacy-policy/",
