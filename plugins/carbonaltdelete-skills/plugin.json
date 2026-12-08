@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "carbonaltdelete-skills",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Carbon+Alt+Delete MCP connector with skills for sustainability consultants: the CADdy companion, project diarist, support and custom-field workflows.",
   "author": {
     "name": "Carbon+Alt+Delete",
@@ -28,9 +28,7 @@
           "Which companies can I access, and which reporting periods do they have?",
           "Find an emission factor for diesel burned in company cars.",
           "Map my procurement export to emission factors and flag uncertain matches."
-        ],
-        "composerIcon": "./.claude-plugin/icon.png",
-        "logo": "./.claude-plugin/icon.png"
+        ]
       }
     }
   }
