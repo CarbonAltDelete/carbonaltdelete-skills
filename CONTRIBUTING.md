@@ -45,6 +45,23 @@ plugins/carbonaltdelete-skills/skills/
 
 Add the skill to the table in the plugin README's [What's included](plugins/carbonaltdelete-skills/README.md#whats-included) section.
 
+## Setup guides
+
+Some skills also serve as the setup guide that the Carbon+Alt+Delete MCP server returns from `cad_tool_catalog` for a task area. The server copies the skill's `SKILL.md` without its YAML front matter, so agents without the plugin get the same method.
+
+| Category | Skill |
+| --- | --- |
+| `organizational_units` | `org-structure` |
+| `tags` | `custom-fields` |
+
+When you change one of these skills:
+
+- Set its `Guide version: YYYY-MM-DD` line to the date of the change, in every change, however small. A skill compares this date with the guide's to tell the user that the plugin has an update.
+- Keep the "Check the setup guide first" section and its first line, "Skip this section when you got this text as the result of `cad_tool_catalog`". That line lets the server return the file unchanged.
+- Write only what works with the tools on the Carbon+Alt+Delete MCP server. The server ships a guide only with the tools it names, so a change that needs new tools waits for them.
+
+A new skill for a task area gets the same version line and check section, and a row in this table.
+
 ## Skills and subagents
 
 Skills are the one component every client loads: claude.ai chat, Cowork, Claude Code, Codex, and other Agent Plugin clients. Every reusable agent workflow therefore needs a portable skill in the plugin's `skills/`. A richer subagent may also live in the plugin's `agents/`, as CADdy and the project diarist do. Where a client loads plugin subagents, as Cowork and Claude Code do, CADdy can delegate verified diary updates to the Project Diarist subagent; clients without subagent support, such as Codex, use the matching skills instead. Don't make a workflow depend on a subagent. Keep a skill and its subagent in sync in the same change, and record any deliberate client-specific difference in both files.
