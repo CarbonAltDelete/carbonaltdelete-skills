@@ -9,7 +9,7 @@ Use this skill when a Carbon+Alt+Delete user wants to create or extend a company
 
 The org tree is the organizational boundary of the carbon inventory. Every unit becomes a place where data is collected and reported. Build it from facts you can source, not from a generic template.
 
-Guide version: 2026-12-01
+Guide version: 2026-12-15
 
 ## Check the setup guide first
 
@@ -39,9 +39,9 @@ Call `list_companies` and use the company the user named. If the name matches no
 
 Call `list_organizational_units` for the company and note:
 
-- **The root.** Units you add under it start on level 2, so a client unit placed under the root leaves 2 levels below it.
-- **Units that are not the client**, such as demo data, a placeholder root or another client. Tell the user. Do not rename or reuse a unit that may hold another entity's data. Offer the options with your recommendation: nest the client under the existing root (it costs one level), rename the root if it is an empty placeholder, or have the user create a new root in the CAD web app.
-- **Units that already exist** under the names you plan to use. Reuse them; never create duplicates.
+- **The root.** Each company has exactly one root organizational unit. The units you add start on level 2, under it, so a unit on level 2 has room for two more levels below it.
+- **Units that do not describe this company**, such as demo data or a root that is an empty placeholder. Tell the user. Do not rename or reuse a unit that may already hold data. Offer the options with your recommendation: nest the company's units under the existing root (it costs one level), or rename the root if it is an empty placeholder. CAD allows one root per company, so a second root is not an option.
+- **Units that already exist** with a name you plan to use. A unit with that name under the same parent is the same unit: reuse it and never create a second one. A unit with that name under another parent is a different unit. When you cannot tell whether it stands for the site you plan, ask the user.
 
 ### 3. Research the company in public sources
 
@@ -59,8 +59,8 @@ Keep the source and its date for each fact. Compare the number of sites in the l
 Unless the user chose another approach, apply the GHG Protocol operational control approach and say so.
 
 - **In:** sites the company operates, owned or leased: head office, warehouses and distribution centres it runs, its own stores, and its online sales operation.
-- **Out, with no unit (they belong in Scope 3):** franchise or partner outlets, logistics run by third parties, and shop-in-shops run by others.
-- **Other legal entities and subsidiaries:** give each one its own branch. State the ownership share and whether the company has operational control. If that is unclear, mark it as an assumption and ask.
+- **Out, with no unit (they belong in Scope 3):** franchise or partner outlets the company does not operate, logistics run by third parties, and shop-in-shops run by others. An outlet the company operates itself is one of its own sites, whatever the contract calls it.
+- **Other legal entities and subsidiaries:** state the ownership share and whether the company has operational control. Give an entity its own branch only when the company has operational control over it. An entity without it gets no branch: say that it is left out and that its emissions belong in Scope 3. If control is unclear, mark it as an assumption and ask before you create its branch.
 
 ### 5. Draft the tree
 
