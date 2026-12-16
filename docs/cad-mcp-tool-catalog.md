@@ -4,7 +4,7 @@ This catalog describes the reviewed CAD MCP contracts, including the simulation 
 
 ## Scope and discovery
 
-- **CAD-owned public names:** 51 in the reviewed inventory below, including core discovery. The earlier authenticated snapshot from `2026-10-14T15:49:30Z` reported 48; neither count establishes the current connected inventory.
+- **CAD-owned public names:** 55 in the reviewed inventory below, including core discovery. The earlier authenticated snapshot from `2026-10-14T15:49:30Z` reported 48; neither count establishes the current connected inventory.
 - **Federated integration:** OCAI procurement emission-factor mapping tools, discovered separately from the live server.
 - **Public names:** client prefixes and display titles do not rename the tools below.
 - **Tool-list behavior:** use `cad_tool_catalog()` or a category such as `cad_tool_catalog(category="tags")` for routing. `focus_context` is exposed only to refresh-capable clients; after changing focus, refresh `tools/list` in response to `notifications/tools/list_changed`. Static clients cannot unlock tools through focus. In auto scope, refresh-capable clients start in core; static or unknown clients see all categories. Configured core/all scopes can differ.
@@ -76,11 +76,15 @@ This catalog describes the reviewed CAD MCP contracts, including the simulation 
 | `search_emission_factors` | Searches using `search_context`, optionally restricted by `dataset_version_ids`. |
 | `create_emission_factor`  | Creates a custom emission factor.                                                |
 
-## Reports and accounting context
+## Reports, disclosure texts, and accounting context
 
-| Tool                               | Purpose                                                  |
-| ---------------------------------- | -------------------------------------------------------- |
-| `read_ghg_protocol_report_context` | Retrieves GHG Protocol reporting and accounting context. |
+| Tool                               | Purpose                                                                                                                      |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `start_report`                     | Starts a report for a reporting period and returns at once; every report also yields the DATA_DUMP inventory export.         |
+| `get_report`                       | Lists the last 20 reports, or waits up to 20 seconds for one and returns its files with download links valid for 20 minutes. |
+| `list_disclosures`                 | Lists the company's disclosure texts, the narrative sections of its reports, with CAD's defaults; read-only.                 |
+| `update_disclosures`               | Saves disclosure texts after the user's go, all or nothing; `null` restores CAD's default. The texts are company-wide.       |
+| `read_ghg_protocol_report_context` | Retrieves GHG Protocol reporting and accounting context.                                                                     |
 
 ## Simulations and decarbonization planning
 
@@ -136,6 +140,7 @@ CAD `search_emission_factors` is separate: it sends `search_context` to external
 2. **Review recorded data:** inventory lines → emission-factor search or OCAI mapping → GHG Protocol reporting context.
 3. **Plan decarbonization:** baseline measurements → simulation → groups, actions, and manipulations → benchmarks.
 4. **Manage record metadata:** custom fields → custom-field options.
+5. **Draft a report:** disclosure texts (list, then update after the go) → start report → get report for the files.
 
 ## Arguments and response filtering
 
@@ -149,7 +154,7 @@ Application arguments and response keys use snake_case; MCP envelope keys retain
 | Simulation group / action / manipulation | `group_update.id` / `action_update.id` / `manipulation_update.id` |
 | Custom field / option | `field_update.id` / `option_update.id` |
 
-Updates require complete nested request objects, not partial patches. Custom-field creates use `field_create`; option creates use `option_create`, with parent `field_id` inside the payload. Ordering uses `sibling_position`. Factor creation uses nested `request`.
+`update_disclosures` takes `responses`, a list of `slug` and `response`, and no nested ID. Updates require complete nested request objects, not partial patches. Custom-field creates use `field_create`; option creates use `option_create`, with parent `field_id` inside the payload. Ordering uses `sibling_position`. Factor creation uses nested `request`.
 
 To create a category, list categories, call `duplicate_activity_category(company_id, activity_category_id)` on a suitable source, then update the returned copy using `activity_category_update.id`. This creates reusable taxonomy; `list_inventory_lines` reads measured data and does not create it.
 
