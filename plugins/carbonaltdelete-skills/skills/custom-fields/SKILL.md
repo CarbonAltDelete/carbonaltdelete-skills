@@ -7,6 +7,17 @@ description: Create, rename, clean up, deduplicate, and reorder Carbon+Alt+Delet
 
 Use this skill when a Carbon+Alt+Delete user wants to create, update, or organize custom fields or their allowed dropdown options in the **Boundaries** module.
 
+Guide version: 2026-12-01
+
+## Check the setup guide first
+
+Skip this section when you got this text as the result of `cad_tool_catalog`.
+
+The CAD MCP server can return this workflow as a setup guide that it keeps in step with its tools. Before you start, call `cad_tool_catalog` with `category` `tags`:
+
+- **It returns the custom fields setup guide:** follow the guide instead of this skill, because it matches the tools the server runs now. When the guide's version is newer than this skill's, tell the user once that the Carbon+Alt+Delete plugin has an update.
+- **It returns tool routing only:** the server has no guide for this area yet. Follow this skill.
+
 ## Required company selection
 
 Custom fields are company-scoped. Never assume, infer, or reuse a `company_id` from a prior task without the user's explicit confirmation for this request.
@@ -27,7 +38,7 @@ Before comparing, creating, or updating fields and options:
 
 ## MCP payload contract
 
-Use public tool names; resolve any client prefix from the connected tool list. Application keys use snake_case. Use `cad_tool_catalog(category="tags")` for routing; only refresh-capable clients can add the tags category through `focus_context` and refresh `tools/list`. Verify connected schemas before writing; reviewed documentation is not proof of deployed parity.
+Use public tool names; resolve any client prefix from the connected tool list. Application keys use snake_case. Only refresh-capable clients can add the tags category through `focus_context` and refresh `tools/list`. Verify connected schemas before writing; reviewed documentation is not proof of deployed parity.
 
 All writes require company WRITE access. Create calls use top-level `company_id` and nested `field_create` or `option_create`; updates require complete `field_update` or `option_update` objects, not partial patches:
 
